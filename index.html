@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Metabolic and Psychiatric Medication Emergencies</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 62.5%; height:100%; max-width:100vw; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size:1.8rem; line-height:1.8; color:#111; overflow:hidden; position:relative; }
+.background-dots { position:fixed; top:0; right:0; width:60%; opacity:0.15; pointer-events:none; z-index:0; }
+.rise-shell { height:100%; display:flex; flex-direction:column; position:relative; z-index:1; }
+.rise-shell__header { padding:1.8rem 3rem; background:#fff; border-bottom:1px solid #ececec; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+.rise-shell__title { font-size:2.2rem; font-weight:700; line-height:1.2; }
+.rise-shell__body { flex:1; overflow-y:auto; padding:5rem 0; }
+.rise-page { width:100%; max-width:104rem; margin:0 auto; padding:0 3.2rem; }
+:root { --space-sm:2.2rem; --space-lg:5rem; --space-xl:7rem; --blue:#007CFF; --green:#0b6b3a; --line:#dde4ee; }
+.rise-block { margin-block:var(--space-xl); padding:var(--space-lg); background:#fff; border-radius:.8rem; }
+.rise-block.alt { background:#f7f9fb; box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
+.rise-block.tint { background:#f4f9ff; box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
+.rise-block h1 { font-size:4rem; line-height:1.12; margin:0 0 var(--space-sm); }
+.rise-block h2 { font-size:2.8rem; margin:0 0 var(--space-sm); line-height:1.25; }
+.rise-block h3 { font-size:2rem; margin:0 0 1rem; line-height:1.35; }
+.rise-block h4 { font-size:1.8rem; margin:0 0 .6rem; line-height:1.35; }
+.rise-block p { margin:0 0 var(--space-sm); }
+.rise-block ul { margin:0 0 var(--space-sm); padding-left:2.4rem; }
+.rise-block li { margin:.6rem 0; }
+.cover-screen { position:fixed; inset:0; background:#fff; z-index:5000; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:2rem; transition:opacity .35s ease, visibility .35s ease; }
+.cover-screen.hidden { opacity:0; visibility:hidden; }
+.cover-title { font-size:3.6rem; line-height:1.15; font-weight:750; margin-bottom:3rem; max-width:78rem; }
+.cover-btn { padding:1.2rem 2.4rem; font-size:1.8rem; border-radius:.6rem; border:0; background:var(--blue); color:#fff; cursor:pointer; font-weight:700; transition:background .2s ease; }
+.cover-btn:hover { background:#0066d1; }
+.hero { border-top:.8rem solid var(--blue); background:linear-gradient(180deg,#fff,#f7fbff); }
+.callout { border-left:.6rem solid var(--blue); padding:1.8rem 2.2rem; background:#f4f9ff; border-radius:.4rem; margin:var(--space-sm) 0; font-weight:650; }
+.circle-list { padding-left:0 !important; list-style:none; margin-top:2rem; display:grid; gap:1.2rem; }
+.circle-list li { display:flex; align-items:center; margin:0; }
+.circle-num { width:3.2rem; height:3.2rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; margin-right:1rem; flex:0 0 auto; }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(28rem,.8fr); gap:3rem; align-items:start; }
+.panel { border:1px solid var(--line); border-radius:.8rem; padding:2.2rem; background:#fff; }
+.panel.green { border-left:.5rem solid var(--green); }
+.grid-2, .grid-3, .grid-4 { display:grid; gap:1.8rem; margin-top:2rem; }
+.grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.grid-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.mini-card { border:1px solid var(--line); border-radius:.8rem; padding:2rem; background:#fff; min-height:100%; }
+.mini-card h3, .mini-card h4 { color:#0d3155; }
+.accordion { border:1px solid #d9e1ea; border-radius:.8rem; overflow:hidden; background:#fff; }
+.accordion-item + .accordion-item { border-top:1px solid #d9e1ea; }
+.accordion-header { background:#f7f9fb; padding:1.6rem 1.8rem; cursor:pointer; font-size:1.8rem; font-weight:700; }
+.accordion-content { display:none; padding:1.8rem; background:#fff; }
+.accordion-item.open .accordion-content { display:block; }
+.rise-tabs { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.6rem; }
+.tab-btn { padding:.9rem 1.5rem; border-radius:.7rem; border:1px solid #cbd7e5; background:#fff; cursor:pointer; font-size:1.6rem; font-weight:650; }
+.tab-btn.active { background:#eaf4ff; border-color:#7dbaff; color:#07315b; }
+.tab-content { display:none; margin-top:1.8rem; }
+.tab-content.active { display:block; }
+.choice-block { display:grid; grid-template-columns:28rem 1fr; gap:2rem; align-items:start; }
+.choice-menu { display:grid; gap:1rem; }
+.choice-btn { border:1px solid #cbd7e5; background:#fff; text-align:left; padding:1.4rem 1.6rem; border-radius:.7rem; font-size:1.65rem; font-weight:700; cursor:pointer; }
+.choice-btn.active { border-color:var(--blue); background:#eaf4ff; }
+.choice-panel { display:none; }
+.choice-panel.active { display:block; }
+.comparison { display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; margin-top:2rem; }
+.comparison .panel:first-child { border-top:.5rem solid #7a8a9a; }
+.comparison .panel:last-child { border-top:.5rem solid var(--green); }
+.table-wrap { overflow-x:auto; margin-top:2rem; border:1px solid var(--line); border-radius:.8rem; background:#fff; }
+.comparison-table { width:100%; border-collapse:collapse; min-width:68rem; }
+.comparison-table th, .comparison-table td { padding:1.4rem 1.6rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+.comparison-table th { background:#eef6ff; color:#10243a; font-weight:800; }
+.comparison-table tr:last-child td { border-bottom:0; }
+@media (max-width:850px) {
+  .rise-shell__header { align-items:flex-start; flex-direction:column; }
+  .split, .grid-2, .grid-3, .grid-4, .choice-block, .comparison { grid-template-columns:1fr; }
+  .rise-block { padding:3rem 2rem; margin-block:4rem; }
+  .rise-page { padding:0 1.8rem; }
+}
+</style>
+</head>
+<body>
+<svg class="background-dots" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="dots1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="3" fill="#007CFF"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#dots1)" />
+</svg>
+
+<div class="cover-screen" id="cover">
+  <div class="cover-title">Metabolic and Psychiatric Medication Emergencies</div>
+  <button class="cover-btn" id="coverBegin">Begin</button>
+</div>
+
+<div class="rise-shell">
+<header class="rise-shell__header">
+  <div class="rise-shell__title">Metabolic and Psychiatric Medication Emergencies</div>
+</header>
+<main class="rise-shell__body">
+<div class="rise-page">
+
+<section class="rise-block hero">
+  <h1>Metabolic and Psychiatric Medication Emergencies</h1>
+  <h2>Lecture Overview</h2>
+  <p>This lecture focuses on the emergency evaluation, stabilization, and ongoing management of metabolic emergencies and psychiatric medication toxicities encountered in high-acuity emergency medicine settings. Students will examine Type 1 diabetes mellitus, Type 2 diabetes mellitus, diabetic ketoacidosis (DKA), hyperosmolar hyperglycemic state (HHS), antipsychotic toxicity, neuroleptic malignant syndrome (NMS), and lithium toxicity. Emphasis is placed on recognition of physiologic deterioration, altered mental status, airway management, cardiovascular stabilization, electrolyte and acid-base abnormalities, and continuous reassessment during emergency care.</p>
+  <div class="callout">Emergency clinicians must rapidly identify life-threatening metabolic and toxicologic conditions, initiate evidence-based stabilization strategies, and continuously reassess patients whose clinical status may deteriorate despite initial treatment.</div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Type 1 Diabetes Mellitus</h2>
+  <h3>Key Concepts</h3>
+  <p>Type 1 diabetes mellitus results from autoimmune destruction of pancreatic beta cells, resulting in absolute insulin deficiency.</p>
+  <p>Without insulin, glucose cannot effectively enter cells for metabolism. The body shifts toward fat metabolism, resulting in ketone production and metabolic acidosis.</p>
+  <p>Patients are at high risk for developing diabetic ketoacidosis (DKA), particularly when insulin therapy is interrupted.</p>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Common Clinical Findings</h3>
+      <ul>
+        <li>Polyuria</li>
+        <li>Polydipsia</li>
+        <li>Weight loss</li>
+        <li>Vomiting</li>
+        <li>Abdominal pain</li>
+        <li>Tachypnea</li>
+        <li>Dehydration</li>
+        <li>Altered mental status</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Emergency Stabilization Priorities</h3>
+      <ul>
+        <li>Airway assessment</li>
+        <li>Fluid resuscitation</li>
+        <li>Electrolyte monitoring</li>
+        <li>Glucose monitoring</li>
+        <li>Insulin therapy</li>
+        <li>Frequent neurologic reassessment</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>DKA remains one of the most common pediatric and adolescent metabolic emergencies encountered in emergency medicine.</p>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Type 2 Diabetes Mellitus</h2>
+  <h3>Key Concepts</h3>
+  <p>Type 2 diabetes mellitus is characterized by insulin resistance and progressive pancreatic beta-cell dysfunction.</p>
+  <p>Acute illness, infection, or medication noncompliance may precipitate severe hyperglycemic emergencies.</p>
+  <h2>Hyperosmolar Hyperglycemic State (HHS)</h2>
+  <h3>Key Concepts</h3>
+  <p>HHS is characterized by:</p>
+  <ul>
+    <li>Severe hyperglycemia</li>
+    <li>Hyperosmolarity</li>
+    <li>Profound dehydration</li>
+    <li>Minimal or absent ketosis</li>
+  </ul>
+  <div class="choice-block">
+    <div class="choice-menu">
+      <button class="choice-btn active" type="button" data-choice-group="hhs" data-choice-target="hhs-findings">Common Clinical Findings</button>
+      <button class="choice-btn" type="button" data-choice-group="hhs" data-choice-target="hhs-priorities">Stabilization Priorities</button>
+    </div>
+    <div>
+      <div class="choice-panel active panel" id="hhs-findings" data-choice-group="hhs">
+        <ul>
+          <li>Severe hyperglycemia</li>
+          <li>Altered mental status</li>
+          <li>Weakness</li>
+          <li>Dehydration</li>
+          <li>Tachycardia</li>
+          <li>Hypotension</li>
+        </ul>
+      </div>
+      <div class="choice-panel panel" id="hhs-priorities" data-choice-group="hhs">
+        <ul>
+          <li>Fluid resuscitation</li>
+          <li>Glucose monitoring</li>
+          <li>Electrolyte assessment</li>
+          <li>Hemodynamic stabilization</li>
+          <li>Frequent reassessment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>Patients with HHS often present with more severe neurologic impairment than patients with DKA because of profound hyperosmolarity.</p>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>DKA versus HHS</h2>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Finding</th>
+          <th>DKA</th>
+          <th>HHS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Typical Patient</td>
+          <td>Type 1 Diabetes</td>
+          <td>Type 2 Diabetes</td>
+        </tr>
+        <tr>
+          <td>Ketosis</td>
+          <td>Present</td>
+          <td>Minimal</td>
+        </tr>
+        <tr>
+          <td>Acidosis</td>
+          <td>Significant</td>
+          <td>Mild or Absent</td>
+        </tr>
+        <tr>
+          <td>Glucose</td>
+          <td>Elevated</td>
+          <td>Often &gt;600 mg/dL</td>
+        </tr>
+        <tr>
+          <td>Mental Status Changes</td>
+          <td>Variable</td>
+          <td>Common</td>
+        </tr>
+        <tr>
+          <td>Dehydration</td>
+          <td>Moderate-Severe</td>
+          <td>Severe</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>Both DKA and HHS are life-threatening emergencies requiring aggressive resuscitation and continuous reassessment.</p>
+  </div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Diabetic Ketoacidosis (DKA)</h2>
+  <h3>Key Concepts</h3>
+  <p>DKA results from:</p>
+  <ul>
+    <li>Insulin deficiency</li>
+    <li>Counter-regulatory hormone excess</li>
+    <li>Hyperglycemia</li>
+    <li>Ketosis</li>
+    <li>Metabolic acidosis</li>
+  </ul>
+  <div class="accordion">
+    <div class="accordion-item">
+      <div class="accordion-header">Pathophysiology</div>
+      <div class="accordion-content">
+        <h4>Insulin Deficiency</h4>
+        <p>Results in:</p>
+        <ul>
+          <li>Hyperglycemia</li>
+          <li>Cellular starvation</li>
+        </ul>
+        <h4>Lipolysis</h4>
+        <p>Produces:</p>
+        <ul>
+          <li>Ketone bodies</li>
+          <li>Metabolic acidosis</li>
+        </ul>
+        <h4>Osmotic Diuresis</h4>
+        <p>Results in:</p>
+        <ul>
+          <li>Severe dehydration</li>
+          <li>Electrolyte losses</li>
+          <li>Hypoperfusion</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Common Clinical Findings</div>
+      <div class="accordion-content">
+        <ul>
+          <li>Polyuria</li>
+          <li>Polydipsia</li>
+          <li>Vomiting</li>
+          <li>Abdominal pain</li>
+          <li>Kussmaul respirations</li>
+          <li>Dehydration</li>
+          <li>Altered mental status</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Laboratory Findings</div>
+      <div class="accordion-content">
+        <ul>
+          <li>Elevated glucose</li>
+          <li>Elevated anion gap</li>
+          <li>Positive ketones</li>
+          <li>Low bicarbonate</li>
+          <li>Metabolic acidosis</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Stabilization Priorities</div>
+      <div class="accordion-content">
+        <ul>
+          <li>IV fluid resuscitation</li>
+          <li>Electrolyte replacement</li>
+          <li>Potassium monitoring</li>
+          <li>Insulin infusion</li>
+          <li>Neurologic reassessment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>DKA is fundamentally a fluid and electrolyte emergency, not simply a glucose emergency.</p>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Potassium and DKA</h2>
+  <h3>Key Concepts</h3>
+  <p>Although serum potassium may initially appear normal or elevated, total body potassium stores are typically depleted.</p>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Why Potassium Matters</h3>
+      <p>As insulin therapy begins:</p>
+      <ul>
+        <li>Potassium shifts intracellularly</li>
+        <li>Serum potassium levels decline</li>
+        <li>Dysrhythmias may develop</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Reassessment Priorities</h3>
+      <ul>
+        <li>Serial potassium measurements</li>
+        <li>ECG monitoring</li>
+        <li>Repeat laboratory studies</li>
+        <li>Continuous cardiac monitoring</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>Many life-threatening DKA complications occur during treatment rather than at initial presentation.</p>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Cerebral Edema</h2>
+  <h3>Key Concepts</h3>
+  <p>Cerebral edema is one of the most feared complications of pediatric DKA.</p>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Warning Signs</h3>
+      <ul>
+        <li>Headache</li>
+        <li>Worsening mental status</li>
+        <li>Bradycardia</li>
+        <li>Hypertension</li>
+        <li>Cranial nerve abnormalities</li>
+        <li>Seizures</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Emergency Management</h3>
+      <ul>
+        <li>Immediate recognition</li>
+        <li>Hyperosmolar therapy</li>
+        <li>ICU consultation</li>
+        <li>Frequent neurologic reassessment</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>Cerebral edema remains the leading cause of death in pediatric DKA.</p>
+  </div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Electrolyte and Acid-Base Disturbances</h2>
+  <h3>Key Concepts</h3>
+  <p>Metabolic derangements in DKA may rapidly lead to cardiovascular instability.</p>
+  <div class="choice-block">
+    <div class="choice-menu">
+      <button class="choice-btn active" type="button" data-choice-group="electrolyte" data-choice-target="electrolyte-complications">Potential Complications</button>
+      <button class="choice-btn" type="button" data-choice-group="electrolyte" data-choice-target="electrolyte-priorities">Emergency Priorities</button>
+    </div>
+    <div>
+      <div class="choice-panel active panel" id="electrolyte-complications" data-choice-group="electrolyte">
+        <ul>
+          <li>Hypokalemia</li>
+          <li>Hyperkalemia</li>
+          <li>Dysrhythmias</li>
+          <li>Severe acidosis</li>
+          <li>Shock</li>
+          <li>Acute kidney injury</li>
+        </ul>
+      </div>
+      <div class="choice-panel panel" id="electrolyte-priorities" data-choice-group="electrolyte">
+        <ul>
+          <li>Serial electrolyte monitoring</li>
+          <li>Cardiac monitoring</li>
+          <li>Correction of dehydration</li>
+          <li>Assessment of tissue perfusion</li>
+          <li>Reassessment of acid-base status</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>Potassium abnormalities often pose a greater immediate threat than hyperglycemia itself.</p>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Antipsychotic Toxicity</h2>
+  <h3>Key Concepts</h3>
+  <p>Antipsychotic medications may produce significant neurologic and cardiovascular toxicity during overdose or severe adverse reactions.</p>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Common Clinical Findings</h3>
+      <ul>
+        <li>Sedation</li>
+        <li>Altered mental status</li>
+        <li>Hypotension</li>
+        <li>Tachycardia</li>
+        <li>QT prolongation</li>
+        <li>Dysrhythmias</li>
+        <li>Seizures</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Stabilization Priorities</h3>
+      <ul>
+        <li>Airway assessment</li>
+        <li>Oxygenation support</li>
+        <li>Cardiac monitoring</li>
+        <li>ECG evaluation</li>
+        <li>Hemodynamic stabilization</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>QT prolongation should raise concern for potentially fatal ventricular dysrhythmias.</p>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Neuroleptic Malignant Syndrome (NMS)</h2>
+  <h3>Key Concepts</h3>
+  <p>NMS is a rare but life-threatening complication associated with dopamine blockade from antipsychotic medications.</p>
+  <div class="accordion">
+    <div class="accordion-item">
+      <div class="accordion-header">Classic Clinical Findings</div>
+      <div class="accordion-content">
+        <ul>
+          <li>Hyperthermia</li>
+          <li>Lead-pipe rigidity</li>
+          <li>Altered mental status</li>
+          <li>Autonomic instability</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Major Complications</div>
+      <div class="accordion-content">
+        <ul>
+          <li>Rhabdomyolysis</li>
+          <li>Acute kidney injury</li>
+          <li>Dysrhythmias</li>
+          <li>Multi-organ failure</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Stabilization Priorities</div>
+      <div class="accordion-content">
+        <ul>
+          <li>Supportive care</li>
+          <li>Cooling measures</li>
+          <li>Aggressive hydration</li>
+          <li>ICU admission</li>
+          <li>Continuous reassessment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>NMS typically develops over days and requires intensive supportive management.</p>
+  </div>
+</section>
+
+<section class="rise-block alt">
+  <h2>NMS versus Serotonin Syndrome</h2>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Finding</th>
+          <th>NMS</th>
+          <th>Serotonin Syndrome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Onset</td>
+          <td>Days</td>
+          <td>Hours</td>
+        </tr>
+        <tr>
+          <td>Muscle Tone</td>
+          <td>Lead-pipe rigidity</td>
+          <td>Hyperreflexia and clonus</td>
+        </tr>
+        <tr>
+          <td>Reflexes</td>
+          <td>Normal or decreased</td>
+          <td>Increased</td>
+        </tr>
+        <tr>
+          <td>Mental Status</td>
+          <td>Delirium</td>
+          <td>Agitation</td>
+        </tr>
+        <tr>
+          <td>Temperature</td>
+          <td>Elevated</td>
+          <td>Elevated</td>
+        </tr>
+        <tr>
+          <td>Medication History</td>
+          <td>Antipsychotics</td>
+          <td>Serotonergic agents</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>Rigidity suggests NMS. Hyperreflexia and clonus suggest serotonin syndrome.</p>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Lithium Toxicity</h2>
+  <h3>Key Concepts</h3>
+  <p>Lithium toxicity may occur because of:</p>
+  <ul>
+    <li>Renal impairment</li>
+    <li>Dehydration</li>
+    <li>Drug interactions</li>
+    <li>Excessive dosing</li>
+  </ul>
+  <div class="rise-tabs">
+    <button class="tab-btn active" type="button" data-group="lithium" data-target="lithium-findings">Clinical Findings</button>
+    <button class="tab-btn" type="button" data-group="lithium" data-target="lithium-priorities">Stabilization Priorities</button>
+    <button class="tab-btn" type="button" data-group="lithium" data-target="lithium-dialysis">Dialysis Considerations</button>
+  </div>
+  <div class="tab-content active" data-group="lithium" id="lithium-findings">
+    <div class="panel">
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>Mild Toxicity</h4>
+          <ul>
+            <li>Tremor</li>
+            <li>Nausea</li>
+            <li>Vomiting</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>Moderate Toxicity</h4>
+          <ul>
+            <li>Ataxia</li>
+            <li>Confusion</li>
+            <li>Dysarthria</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>Severe Toxicity</h4>
+          <ul>
+            <li>Seizures</li>
+            <li>Coma</li>
+            <li>Dysrhythmias</li>
+            <li>Respiratory failure</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" data-group="lithium" id="lithium-priorities">
+    <div class="panel">
+      <ul>
+        <li>IV fluid resuscitation</li>
+        <li>Neurologic monitoring</li>
+        <li>Renal function assessment</li>
+        <li>Hemodynamic monitoring</li>
+        <li>Airway protection when necessary</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-content" data-group="lithium" id="lithium-dialysis">
+    <div class="panel">
+      <p>Hemodialysis may be required when:</p>
+      <ul>
+        <li>Severe neurologic symptoms exist</li>
+        <li>Renal failure is present</li>
+        <li>Clinical deterioration continues</li>
+        <li>Severe lithium accumulation occurs</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>Clinical status often correlates more closely with toxicity severity than serum lithium concentration alone.</p>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Altered Mental Status in Metabolic and Toxicologic Emergencies</h2>
+  <h3>Key Concepts</h3>
+  <p>Altered mental status is a common presentation in emergency medicine and frequently represents the earliest sign of significant physiologic instability.</p>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Initial Assessment Priorities</h3>
+      <ul>
+        <li>Airway protection</li>
+        <li>Glucose assessment</li>
+        <li>Oxygenation</li>
+        <li>Ventilation</li>
+        <li>Hemodynamic stability</li>
+        <li>Neurologic examination</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Differential Diagnosis</h3>
+      <p>Consider:</p>
+      <ul>
+        <li>DKA</li>
+        <li>HHS</li>
+        <li>Lithium toxicity</li>
+        <li>Antipsychotic toxicity</li>
+        <li>NMS</li>
+        <li>Infection</li>
+        <li>Hypoglycemia</li>
+        <li>Structural neurologic disease</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>Any patient presenting with altered mental status should undergo immediate glucose assessment.</p>
+  </div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Clinical Reassessment</h2>
+  <h3>Importance of Reassessment</h3>
+  <p>Patients with metabolic and toxicologic emergencies frequently deteriorate despite initial stabilization.</p>
+  <p>Recognition of treatment failure often occurs during reassessment.</p>
+  <div class="rise-tabs">
+    <button class="tab-btn active" type="button" data-group="reassessment" data-target="reassess-dka">DKA Reassessment</button>
+    <button class="tab-btn" type="button" data-group="reassessment" data-target="reassess-antipsychotic">Antipsychotic Toxicity Reassessment</button>
+    <button class="tab-btn" type="button" data-group="reassessment" data-target="reassess-lithium">Lithium Toxicity Reassessment</button>
+  </div>
+  <div class="tab-content active" data-group="reassessment" id="reassess-dka">
+    <div class="panel">
+      <p>Monitor:</p>
+      <ul>
+        <li>Mental status</li>
+        <li>Potassium</li>
+        <li>Glucose</li>
+        <li>Acid-base status</li>
+        <li>Signs of cerebral edema</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-content" data-group="reassessment" id="reassess-antipsychotic">
+    <div class="panel">
+      <p>Monitor:</p>
+      <ul>
+        <li>Airway</li>
+        <li>ECG</li>
+        <li>Blood pressure</li>
+        <li>Temperature</li>
+        <li>Mental status</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-content" data-group="reassessment" id="reassess-lithium">
+    <div class="panel">
+      <p>Monitor:</p>
+      <ul>
+        <li>Neurologic status</li>
+        <li>Renal function</li>
+        <li>Hemodynamics</li>
+        <li>Lithium concentrations</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Key Principle</h3>
+    <p>Recognition of worsening instability often precedes major clinical deterioration and allows timely intervention.</p>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Key Takeaways</h2>
+  <p>Students should understand:</p>
+  <ul class="circle-list">
+    <li><div class="circle-num">1</div><span>Type 1 and Type 2 diabetes emergencies</span></li>
+    <li><div class="circle-num">2</div><span>DKA versus HHS</span></li>
+    <li><div class="circle-num">3</div><span>Potassium physiology during DKA treatment</span></li>
+    <li><div class="circle-num">4</div><span>Recognition of cerebral edema</span></li>
+    <li><div class="circle-num">5</div><span>Antipsychotic toxicity and QT prolongation</span></li>
+    <li><div class="circle-num">6</div><span>Neuroleptic Malignant Syndrome</span></li>
+    <li><div class="circle-num">7</div><span>NMS versus serotonin syndrome</span></li>
+    <li><div class="circle-num">8</div><span>Lithium toxicity and dialysis considerations</span></li>
+    <li><div class="circle-num">9</div><span>Altered mental status evaluation</span></li>
+    <li><div class="circle-num">10</div><span>Continuous reassessment during metabolic and toxicologic emergencies</span></li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+document.getElementById('coverBegin').addEventListener('click', () => {
+  document.getElementById('cover').classList.add('hidden');
+});
+
+document.querySelectorAll('.accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    header.parentElement.classList.toggle('open');
+  });
+});
+
+function changeTab(event) {
+  const btn = event.currentTarget;
+  const group = btn.dataset.group;
+  const targetId = btn.dataset.target;
+  const block = btn.closest('.rise-block') || document;
+  block.querySelectorAll('.tab-btn[data-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+  block.querySelectorAll('.tab-content[data-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+  btn.classList.add('active');
+  const target = block.querySelector('#' + targetId);
+  if (target) target.classList.add('active');
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', changeTab);
+});
+
+document.querySelectorAll('.choice-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    const group = button.dataset.choiceGroup;
+    const targetId = button.dataset.choiceTarget;
+    const block = button.closest('.choice-block');
+    block.querySelectorAll('.choice-btn[data-choice-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+    block.querySelectorAll('.choice-panel[data-choice-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    const target = block.querySelector('#' + targetId);
+    if (target) target.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
